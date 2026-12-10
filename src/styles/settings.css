@@ -1,0 +1,133 @@
+/* ══════════════════════════════════════
+   SETTINGS PANEL — Premium
+   ══════════════════════════════════════ */
+
+.settings-panel {
+  flex: 1;
+  padding: 36px 40px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 680px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-section h3 {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-section h3::before {
+  content: '';
+  width: 3px; height: 14px;
+  border-radius: 2px;
+  background: var(--brand-gradient);
+  flex-shrink: 0;
+}
+
+/* ── Settings Row ── */
+.settings-row {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.settings-row:hover {
+  border-color: var(--border-strong);
+  background: rgba(21, 24, 32, 0.9);
+}
+
+.settings-row-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.settings-row-value {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Settings Input ── */
+.settings-input {
+  background: var(--bg-tertiary);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text-normal);
+  font-family: 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--t-med), box-shadow var(--t-med);
+  line-height: 1.5;
+}
+
+.settings-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(0,210,255,0.08);
+}
+
+.settings-input::placeholder { color: var(--text-faint); }
+
+/* ── Save Button ── */
+.settings-save-btn {
+  background: var(--brand-gradient);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: opacity var(--t-fast), transform var(--t-fast), box-shadow var(--t-med);
+  box-shadow: 0 2px 12px rgba(0,210,255,0.2);
+}
+
+.settings-save-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,210,255,0.3);
+}
+
+.settings-save-btn:active { transform: translateY(0); }
+.settings-save-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── Avatar Preview ── */
+.settings-avatar-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg-accent);
+  border: 2px solid var(--border);
+  transition: border-color var(--t-med), box-shadow var(--t-med);
+}
+
+.settings-avatar-preview:hover {
+  border-color: var(--border-brand);
+  }

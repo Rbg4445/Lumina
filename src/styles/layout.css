@@ -1,0 +1,424 @@
+/* ══════════════════════════════════════
+   LAYOUT  — Sidebar · Main · Profile Bar
+   ══════════════════════════════════════ */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  border-right: 1px solid var(--border);
+}
+
+/* ── Sidebar Header ── */
+.sidebar-header {
+  padding: 0 16px;
+  height: var(--header-h);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-normal);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.2), 0 1.5px 0 rgba(0,0,0,0.05), 0 2px 0 rgba(0,0,0,0.025);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--t-fast);
+}
+
+.sidebar-header:hover {
+  background: rgba(78,80,88,0.3);
+}
+
+/* ── Channel sections ── */
+.channel-section {
+  padding: 16px 0 0;
+}
+
+.channel-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #949ba4;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0 16px 4px 16px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: color var(--t-fast);
+}
+
+.channel-section-label:hover {
+  color: #dbdee1;
+}
+
+.channel-section-label .chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--t-fast);
+}
+
+.channel-section-label.collapsed .chevron {
+  transform: rotate(-90deg);
+}
+
+/* ── Channel items ── */
+.channel-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  min-height: 34px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  gap: 6px;
+  margin: 1px 8px;
+  transition: background var(--t-fast), color var(--t-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.channel-item-inner {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 6px;
+}
+
+.channel-item:hover {
+  background: rgba(78,80,88,0.3);
+  color: var(--text-normal);
+}
+
+.channel-item.active {
+  background: rgba(78,80,88,0.6);
+  color: #f2f3f5;
+}
+
+.channel-prefix {
+  font-size: 20px;
+  color: #949ba4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.channel-name {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-channel-btn {
+  display: none !important;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--t-fast);
+}
+
+.channel-item:hover .delete-channel-btn {
+  display: flex !important;
+  color: var(--text-muted);
+}
+
+.delete-channel-btn:hover {
+  color: #ff4757 !important;
+}
+
+/* ── Profile Bar ── */
+.profile-bar {
+  margin-top: auto;
+  background: #232428;
+  height: var(--user-panel-h);
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.profile-bar .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.profile-info { flex: 1; min-width: 0; }
+.profile-name {
+  font-size: 14px; font-weight: 600;
+  color: var(--text-normal);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.profile-role { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+.profile-controls { display: flex; gap: 4px; }
+
+/* ── Icon Buttons ── */
+.icon-btn {
+  width: 32px; height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.icon-btn.muted { color: var(--text-danger); }
+
+/* ── Main Content ── */
+.main-content {
+  flex: 1;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Channel Header ── */
+.channel-header {
+  height: var(--header-h);
+  background: var(--bg-primary);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.2), 0 1.5px 0 rgba(0,0,0,0.05), 0 2px 0 rgba(0,0,0,0.025);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+  flex-shrink: 0;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.channel-header-prefix { color: var(--text-muted); font-size: 24px; }
+.channel-header-name {
+  font-size: 16px; font-weight: 600;
+  color: var(--text-normal);
+}
+
+/* ── Connecting Screen ── */
+.connecting-screen {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 20px;
+  background: var(--bg-primary);
+}
+
+.connecting-spinner {
+  width: 44px; height: 44px;
+  border: 3px solid rgba(88, 101, 242, 0.2);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Update Banner ── */
+.update-banner {
+  background: var(--brand);
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 14px; font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  transition: background var(--t-fast);
+  flex-shrink: 0;
+}
+
+.update-banner:hover {
+  background: var(--brand-hover);
+}
+
+/* ── Server Bar (Far Left) ── */
+.server-bar {
+  width: var(--server-bar-w, 72px);
+  background: var(--bg-tertiary, #1e1f22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  user-select: none;
+  z-index: 10;
+}
+
+.server-icon-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.server-pill {
+  position: absolute;
+  left: 0;
+  width: 4px;
+  background: #ffffff;
+  border-radius: 0 4px 4px 0;
+  transition: height 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease;
+}
+
+.server-pill--hidden {
+  height: 0px;
+  opacity: 0;
+}
+
+.server-pill--hover {
+  height: 20px;
+  opacity: 1;
+}
+
+.server-pill--active {
+  height: 40px;
+  opacity: 1;
+}
+
+.server-pill--unread {
+  height: 8px;
+  opacity: 1;
+}
+
+.server-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-primary, #313338);
+  color: var(--text-normal, #dbdee1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-radius 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.server-icon:hover {
+  border-radius: 16px;
+  background: var(--brand, #6366f1);
+  color: #ffffff;
+}
+
+.server-icon.active {
+  border-radius: 16px;
+  background: var(--brand, #6366f1);
+  color: #ffffff;
+}
+
+.server-icon--home {
+  background: var(--bg-primary, #313338);
+}
+
+.server-icon--home:hover,
+.server-icon--home.active {
+  background: var(--brand, #6366f1);
+  color: #ffffff;
+}
+
+.server-icon--add {
+  background: var(--bg-primary, #313338);
+  color: #23a559;
+}
+
+.server-icon--add:hover {
+  background: #23a559;
+  color: #ffffff;
+  border-radius: 16px;
+}
+
+.server-bar-separator {
+  width: 32px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 8px 0;
+  flex-shrink: 0;
+}
+
+.server-badge {
+  position: absolute;
+  bottom: -2px;
+  right: 8px;
+  background: #f23f43;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 2px 6px;
+  border: 3px solid var(--bg-tertiary, #1e1f22);
+  pointer-events: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ══════════════════════════════════════
+   MOBILE RESPONSIVENESS
+   ══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .app {
+    position: relative;
+  }
+  
+  /* Sidebar behaves like a drawer */
+  .sidebar {
+    position: absolute;
+    left: -100%;
+    top: 0;
+    bottom: 0;
+    z-index: 50;
+    transition: left 0.3s ease;
+    width: 240px; /* matched sidebar width */
+    box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+  }
+
+  .sidebar.mobile-open {
+    left: var(--server-bar-w, 72px); /* Use CSS variable so it tracks ServerBar width */
+  }
+
+  /* Main content takes full width */
+  .main-content {
+    flex: 1;
+    width: auto;
+  }
+  
+  .server-bar {
+    display: flex !important; /* Keep it visible on mobile */
+    z-index: 55;
+  }
+
+  .channel-header {
+    padding: 0 12px;
+  }
+}
