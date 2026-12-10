@@ -1,0 +1,311 @@
+/* ═══════════════════════════════════════════
+   LUMINA — Design System v3.0 (Discord Theme)
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* Core Backgrounds — Deep Midnight & Sapphire */
+  --bg-primary:          #0f1117;
+  --bg-secondary:        #161922;
+  --bg-tertiary:         #0a0c10;
+  --bg-accent:           #1e2330;
+  --bg-floating:         #0d0e12;
+  --bg-hover:            rgba(255, 255, 255, 0.05);
+  --bg-active:           rgba(99, 102, 241, 0.16);
+  --bg-selected:         rgba(99, 102, 241, 0.22);
+  --bg-modifier-hover:   rgba(255, 255, 255, 0.05);
+  --bg-modifier-active:  rgba(99, 102, 241, 0.16);
+  --bg-modifier-selected:rgba(99, 102, 241, 0.22);
+
+  /* Glassmorphism */
+  --glass-bg:            rgba(15, 17, 23, 0.85);
+  --glass-border:        rgba(255, 255, 255, 0.08);
+  --glass-blur:          blur(16px);
+  --glass-bg-light:      rgba(255, 255, 255, 0.04);
+  --glass-border-light:  rgba(255, 255, 255, 0.06);
+
+  /* Brand (Vibrant Indigo / Violet) */
+  --brand:               #6366f1;
+  --brand-hover:         #4f46e5;
+  --brand-click:         #4338ca;
+  --brand-glow:          rgba(99, 102, 241, 0.35);
+  --brand-glow-sm:       rgba(99, 102, 241, 0.2);
+  --brand-dim:           rgba(99, 102, 241, 0.12);
+  --brand-gradient:      linear-gradient(135deg, #6366f2 0%, #8b5cf6 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(99,102,241,0.9) 0%, rgba(139,92,246,0.8) 100%);
+
+  /* Text — High Contrast Crisp Slate */
+  --text-normal:         #f1f5f9;
+  --text-muted:          #94a3b8;
+  --text-faint:          #64748b;
+  --text-link:           #38bdf8;
+  --text-positive:       #10b981;
+  --text-warning:        #f59e0b;
+  --text-danger:         #ef4444;
+  --text-brand:          #818cf8;
+  --text-header:         #ffffff;
+
+  /* Borders */
+  --border:              rgba(255, 255, 255, 0.07);
+  --border-strong:       rgba(255, 255, 255, 0.14);
+  --border-brand:        rgba(99, 102, 241, 0.4);
+
+  /* Status Colors */
+  --status-online:       #23a559;
+  --status-idle:         #f0b232;
+  --status-dnd:          #f23f43;
+  --status-offline:      #80848e;
+  --status-streaming:    #593695;
+
+  /* Roles - keep existing */
+  --role-rbg:    #f5a623;
+  --role-owner:  #cc44cc;
+  --role-admin:  #ef4444;
+  --role-mod:    #10b981;
+  --role-user:   #949ba4;
+
+  /* Shadows - Discord style */
+  --shadow-sm:   0 1px 5px rgba(0,0,0,0.2);
+  --shadow-md:   0 4px 8px rgba(0,0,0,0.24);
+  --shadow-lg:   0 8px 16px rgba(0,0,0,0.24);
+  --shadow-glow: 0 0 0 transparent;
+  --shadow-glow-sm: 0 0 0 transparent;
+  --shadow-elevation-high: 0 8px 16px rgba(0,0,0,0.24);
+  --shadow-elevation-medium: 0 4px 4px rgba(0,0,0,0.14);
+  --shadow-elevation-low: 0 1px 5px rgba(0,0,0,0.12);
+
+  /* Layout */
+  --server-bar-w:    72px;
+  --sidebar-w:       240px;
+  --members-w:       240px;
+  --titlebar-h:      22px;
+  --header-h:        48px;
+  --user-panel-h:    52px;
+
+  /* Typography - Discord font stack */
+  --font:            'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display:    'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono:       'Consolas', 'Andale Mono WT', 'Andale Mono', 'Lucida Console', monospace;
+
+  /* Transitions */
+  --t-fast:  0.1s ease;
+  --t-med:   0.15s ease;
+  --t-slow:  0.3s ease;
+}
+
+/* ── Global Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%; width: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--bg-primary);
+  color: var(--text-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+body { user-select: none; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #1a1b1e;
+  border-radius: 4px;
+  transition: background var(--t-fast);
+}
+::-webkit-scrollbar-thumb:hover { background: #202225; }
+
+/* ── Selection ── */
+::selection { background: rgba(88, 101, 242, 0.3); color: #fff; }
+
+/* ── Status colors ── */
+.status-online { color: var(--status-online); }
+.status-idle { color: var(--status-idle); }
+.status-dnd { color: var(--status-dnd); }
+.status-offline { color: var(--status-offline); }
+
+/* ── Role colors ── */
+.role-RBG   { color: var(--role-rbg); }
+.role-Owner { color: var(--role-owner); }
+.role-Admin { color: var(--role-admin); }
+.role-Mod   { color: var(--role-mod); }
+.role-User  { color: var(--role-user); }
+
+/* ── Avatar ring colors ── */
+.avatar-RBG   { border-color: var(--role-rbg)  !important; box-shadow: 0 0 8px rgba(245,166,35,0.4) !important; }
+.avatar-Owner { border-color: var(--role-owner) !important; box-shadow: 0 0 8px rgba(204,68,204,0.4) !important; }
+.avatar-Admin { border-color: var(--role-admin) !important; box-shadow: 0 0 8px rgba(239,68,68,0.4) !important; }
+.avatar-Mod   { border-color: var(--role-mod)   !important; box-shadow: 0 0 8px rgba(16,185,129,0.4) !important; }
+.avatar-User  { border-color: transparent !important; }
+
+/* ── Utility animations ── */
+@keyframes spin       { to { transform: rotate(360deg); } }
+@keyframes pulse-ring { 0%,100%{opacity:.8;transform:scale(1);}50%{opacity:.4;transform:scale(1.12);} }
+@keyframes fadeIn     { from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);} }
+@keyframes slideInLeft{ from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:translateX(0);} }
+@keyframes shimmer    { 0%{background-position:200% center;}100%{background-position:-200% center;} }
+@keyframes glowPulse  { 0%,100%{box-shadow:0 0 8px var(--brand-glow-sm);}50%{box-shadow:0 0 20px var(--brand-glow);} }
+@keyframes rgb-shift  { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* ═══════════════════════════════════════════
+   PREMIUM NEON DARK THEME
+   ═══════════════════════════════════════════ */
+body.theme-neon-dark {
+  --bg-primary:          #313338;
+  --bg-secondary:        #2b2d31;
+  --bg-tertiary:         #1e1f22;
+  --bg-accent:           #383a40;
+  --bg-floating:         #111214;
+  --bg-hover:            rgba(0, 255, 204, 0.05);
+  --bg-active:           rgba(0, 255, 204, 0.10);
+  --bg-selected:         rgba(0, 255, 204, 0.08);
+  
+  --brand:               #00ffcc;
+  --brand-hover:         #33ffdd;
+  --brand-click:         #00cca3;
+  --brand-glow:          rgba(0, 255, 204, 0.35);
+  --brand-glow-sm:       rgba(0, 255, 204, 0.18);
+  --brand-dim:           rgba(0, 255, 204, 0.12);
+  --brand-gradient:      linear-gradient(135deg, #00ffcc 0%, #00ff66 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(0, 255, 204, 0.9) 0%, rgba(0, 255, 102, 0.8) 100%);
+  
+  --text-normal:         #e2e8f0;
+  --text-muted:          #64748b;
+  --text-brand:          #00ffcc;
+  --text-link:           #33ffdd;
+  
+  --border:              rgba(0, 255, 204, 0.10);
+  --border-strong:       rgba(0, 255, 204, 0.18);
+  --border-brand:        rgba(0, 255, 204, 0.30);
+  
+  --shadow-glow:         0 0 20px rgba(0, 255, 204, 0.3);
+  --shadow-glow-sm:      0 0 10px rgba(0, 255, 204, 0.15);
+}
+
+/* ═══════════════════════════════════════════
+   PREMIUM CYBERPUNK THEME
+   ═══════════════════════════════════════════ */
+body.theme-cyberpunk {
+  --bg-primary:          #313338;
+  --bg-secondary:        #2b2d31;
+  --bg-tertiary:         #1e1f22;
+  --bg-accent:           #383a40;
+  --bg-floating:         #111214;
+  --bg-hover:            rgba(255, 0, 85, 0.06);
+  --bg-active:           rgba(255, 0, 85, 0.12);
+  --bg-selected:         rgba(255, 0, 85, 0.09);
+  
+  --brand:               #ff0055;
+  --brand-hover:         #ff3377;
+  --brand-click:         #cc0044;
+  --brand-glow:          rgba(255, 0, 85, 0.4);
+  --brand-glow-sm:       rgba(255, 0, 85, 0.2);
+  --brand-dim:           rgba(255, 0, 85, 0.15);
+  --brand-gradient:      linear-gradient(135deg, #ff0055 0%, #00ffff 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(255, 0, 85, 0.9) 0%, rgba(0, 255, 255, 0.8) 100%);
+  
+  --text-normal:         #f8fafc;
+  --text-muted:          #94a3b8;
+  --text-brand:          #ff0055;
+  --text-link:           #00ffff;
+  
+  --border:              rgba(255, 0, 85, 0.15);
+  --border-strong:       rgba(255, 0, 85, 0.25);
+  --border-brand:        rgba(255, 0, 85, 0.35);
+  
+  --shadow-glow:         0 0 20px rgba(255, 0, 85, 0.35);
+  --shadow-glow-sm:      0 0 10px rgba(255, 0, 85, 0.18);
+}
+
+/* ═══════════════════════════════════════════
+   PREMIUM RGB WAVE THEME
+   ═══════════════════════════════════════════ */
+body.theme-rgb-wave {
+  --bg-primary:          #313338;
+  --bg-secondary:        #2b2d31;
+  --bg-tertiary:         #1e1f22;
+  --bg-accent:           #383a40;
+  --bg-floating:         #111214;
+  --bg-hover:            rgba(255, 255, 255, 0.05);
+  --bg-active:           rgba(255, 255, 255, 0.10);
+  --bg-selected:         rgba(255, 255, 255, 0.08);
+  
+  --brand:               #ff007f;
+  --brand-hover:         #ff3399;
+  --brand-click:         #cc0066;
+  --brand-glow:          rgba(255, 0, 127, 0.35);
+  --brand-glow-sm:       rgba(255, 0, 127, 0.18);
+  --brand-dim:           rgba(255, 0, 127, 0.12);
+  --brand-gradient:      linear-gradient(90deg, #ff007f, #7f00ff, #00f0ff, #ff007f);
+  --brand-gradient-soft: linear-gradient(90deg, rgba(255,0,127,0.9), rgba(127,0,255,0.9), rgba(0,240,255,0.9), rgba(255,0,127,0.9));
+  
+  --text-normal:         #f1f5f9;
+  --text-muted:          #64748b;
+  --text-brand:          #ff007f;
+  --text-link:           #00f0ff;
+  
+  --border:              rgba(255, 0, 127, 0.10);
+  --border-strong:       rgba(127, 0, 255, 0.20);
+  --border-brand:        rgba(0, 240, 255, 0.30);
+  
+  --shadow-glow:         0 0 20px rgba(127, 0, 255, 0.3);
+  --shadow-glow-sm:      0 0 10px rgba(0, 240, 255, 0.15);
+}
+
+body.theme-rgb-wave .sidebar,
+body.theme-rgb-wave .titlebar,
+body.theme-rgb-wave .chat-panel-header,
+body.theme-rgb-wave .settings-panel,
+body.theme-rgb-wave .moderation-panel {
+  border-image: var(--brand-gradient) 1;
+  background-size: 300% 100%;
+  animation: rgb-shift 10s linear infinite;
+}
+
+/* ═══════════════════════════════════════════
+   PREMIUM SLEEK GLASSMORPHISM THEME
+   ═══════════════════════════════════════════ */
+body.theme-glassmorphism {
+  --bg-primary:          #313338;
+  --bg-secondary:        #2b2d31;
+  --bg-tertiary:         #1e1f22;
+  --bg-accent:           #383a40;
+  --bg-floating:         #111214;
+  --bg-hover:            rgba(255, 255, 255, 0.04);
+  --bg-active:           rgba(255, 255, 255, 0.08);
+  --bg-selected:         rgba(255, 255, 255, 0.06);
+  
+  --brand:               #7000ff;
+  --brand-hover:         #8c33ff;
+  --brand-click:         #5900cc;
+  --brand-glow:          rgba(112, 0, 255, 0.35);
+  --brand-glow-sm:       rgba(112, 0, 255, 0.18);
+  --brand-dim:           rgba(112, 0, 255, 0.12);
+  --brand-gradient:      linear-gradient(135deg, #7000ff 0%, #ff007f 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(112, 0, 255, 0.9) 0%, rgba(255, 0, 127, 0.8) 100%);
+  
+  --text-normal:         #e2e8f0;
+  --text-muted:          #94a3b8;
+  --text-brand:          #c084fc;
+  --text-link:           #ff007f;
+  
+  --border:              rgba(255, 255, 255, 0.06);
+  --border-strong:       rgba(255, 255, 255, 0.12);
+  --border-brand:        rgba(112, 0, 255, 0.25);
+  
+  --shadow-glow:         0 0 20px rgba(112, 0, 255, 0.3);
+  --shadow-glow-sm:      0 0 10px rgba(112, 0, 255, 0.15);
+}
+
+body.theme-glassmorphism .sidebar,
+body.theme-glassmorphism .chat-panel,
+body.theme-glassmorphism .members-panel,
+body.theme-glassmorphism .settings-panel,
+body.theme-glassmorphism .moderation-panel,
+body.theme-glassmorphism .voice-panel-container {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: rgba(43, 45, 49, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
